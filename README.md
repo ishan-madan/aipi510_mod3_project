@@ -375,7 +375,7 @@ Random forest was selected; its validation F1 (0.661) was slightly higher than l
 
 ### Screenshots
 
-![MLflow experiment runs](images/mlflow_runs.png)
+![MLflow experiment runs](docs/images/mlflow_runs.png)
 
 ## Ethics and Limitations
 
