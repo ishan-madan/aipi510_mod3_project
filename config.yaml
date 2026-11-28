@@ -29,7 +29,7 @@ split:
   stratify: true
 
 model:
-  type: logistic_regression   # logistic_regression | random_forest
+  type: random_forest         # logistic_regression | random_forest
   params:
     logistic_regression:
       C: 1.0

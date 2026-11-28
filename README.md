@@ -347,8 +347,8 @@ The preprocessing and classifier are one scikit-learn `Pipeline`, saved as a sin
 
 | Model | Config key | Hyperparameters (in `config.yaml`) |
 |---|---|---|
-| Logistic regression (default) | `logistic_regression` | `C=1.0`, `max_iter=1000` |
-| Random forest | `random_forest` | `n_estimators=200`, `max_depth=12`, `min_samples_leaf=5` |
+| Random forest (default) | `random_forest` | `n_estimators=200`, `max_depth=12`, `min_samples_leaf=5` |
+| Logistic regression | `logistic_regression` | `C=1.0`, `max_iter=1000` |
 
 **Evaluation protocol:** stratified 70/15/15 train/validation/test split with `seed: 42`. Validation metrics are used to compare runs; test metrics are reported once per run. The decision threshold is 0.5.
 
