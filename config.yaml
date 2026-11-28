@@ -1,7 +1,7 @@
 seed: 42
 
 data:
-  source: local            # local | gcs  (switch to gcs once the bucket is set up)
+  source: gcs
   raw_urls:
     train: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
     test: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test
@@ -11,7 +11,7 @@ data:
   target: income
 
 gcs:
-  bucket: YOUR_BUCKET_NAME
+  bucket: aipi-mod3-project-bucket
   blob_name: adult/adult_clean.csv
   download_path: data/downloaded/adult_clean.csv
 
