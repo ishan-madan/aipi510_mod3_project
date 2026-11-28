@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+.claude
+__pycache__
+*.pyc
+.pytest_cache
+data
+mlruns
+mlartifacts
+artifacts
+frontend
+tests

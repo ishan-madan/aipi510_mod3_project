@@ -1,0 +1,50 @@
+seed: 42
+
+data:
+  source: local            # local | gcs  (switch to gcs once the bucket is set up)
+  raw_urls:
+    train: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data
+    test: https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test
+  raw_dir: data/raw
+  processed_path: data/processed/adult_clean.csv
+  drop_columns: [fnlwgt, education]   # education duplicates education_num
+  target: income
+
+gcs:
+  bucket: YOUR_BUCKET_NAME
+  blob_name: adult/adult_clean.csv
+  download_path: data/downloaded/adult_clean.csv
+
+features:
+  numeric: [age, education_num, capital_gain, capital_loss, hours_per_week]
+  categorical: [workclass, marital_status, occupation, relationship, native_country]
+
+# Sensitive attributes are kept out of the features but used to audit predictions per group.
+fairness:
+  group_columns: [sex, race]
+
+split:
+  test_size: 0.15
+  val_size: 0.15
+  stratify: true
+
+model:
+  type: logistic_regression   # logistic_regression | random_forest
+  params:
+    logistic_regression:
+      C: 1.0
+      max_iter: 1000
+    random_forest:
+      n_estimators: 200
+      max_depth: 12
+      min_samples_leaf: 5
+      n_jobs: -1
+
+mlflow:
+  tracking_uri: mlruns        # overridden by MLFLOW_TRACKING_URI env var if set
+  experiment_name: adult-income
+
+artifacts:
+  plots_dir: artifacts
+  model_path: models/model.joblib
+  metadata_path: models/metadata.json
